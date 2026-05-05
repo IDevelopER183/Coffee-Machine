@@ -1,0 +1,105 @@
+# Write your code here
+class CoffeeMachine:
+    water = 400
+    milk = 540
+    beans = 120
+    cups = 9
+    money = 550
+    def __init__(self, water, milk, beans, cups, money):
+        self.water = water
+        self.milk = milk
+        self.beans = beans
+        self.cups = cups
+        self.money = money
+    def remaining(self):
+        print(f'''The coffee machine has:
+{CoffeeMachine.water} ml of water
+{CoffeeMachine.milk} ml of milk
+{CoffeeMachine.beans} g of coffee beans
+{CoffeeMachine.cups} disposable cups
+${CoffeeMachine.money} of money''')
+    def buy_coffee(self):
+        CoffeeMachine.water -= self.water
+        CoffeeMachine.milk -= self.milk
+        CoffeeMachine.beans -= self.beans
+        CoffeeMachine.cups -= self.cups
+        CoffeeMachine.money += self.money
+    def choosing_of_ingredients(self):
+        if CoffeeMachine.water < self.water:
+            return 'Sorry, not enough water!'
+        elif CoffeeMachine.milk < self.milk:
+            return 'Sorry, not enough milk!'
+        elif CoffeeMachine.beans < self.beans:
+            return 'Sorry, not enough beans!'
+        elif CoffeeMachine.cups < self.cups:
+            return 'Sorry, not enough cups!'
+        else:
+
+            return 'I have enough resources, making you a coffee!'
+    def fill(self):
+        CoffeeMachine.water += self.water
+        CoffeeMachine.milk += self.milk
+        CoffeeMachine.beans += self.beans
+        CoffeeMachine.cups += self.cups
+    def take(self):
+        print(f'I gave you ${CoffeeMachine.money}')
+        CoffeeMachine.money = 0
+if __name__ == '__main__':
+    while True:
+        print('\nWrite your action (buy, fill, take, remaining, exit)', sep ='\n')
+        action = input()
+        print()
+        if action not in ('buy', 'fill', 'take', 'remaining', 'exit'):
+            continue
+        elif action == 'buy':
+            print('What do you want to buy? 1 - espresso, 2 - latte, 3 - cappuccino, back - to main menu:', sep ='\n')
+
+            choice = input()
+            if choice not in ('1', '2', '3', 'back'):
+                continue
+            elif choice == 'back':
+                continue
+            else:
+                if choice == '1':
+                    print()
+                    espresso = CoffeeMachine(water=250, milk=0, beans=16, cups=1, money=4)
+                    espresso.choosing_of_ingredients()
+                    message = espresso.choosing_of_ingredients()
+                    print(message)
+                    if message == 'I have enough resources, making you a coffee!':
+                        espresso.buy_coffee()
+                elif choice == '2':
+                    latte = CoffeeMachine(water=350, milk=75, beans=20, cups=1, money=7)
+                    latte.choosing_of_ingredients()
+                    message = latte.choosing_of_ingredients()
+                    print(message)
+                    if message == 'I have enough resources, making you a coffee!':
+                        latte.buy_coffee()
+                else:
+                    cappuccino = CoffeeMachine(water=200, milk=100, beans=12, cups=1, money=6)
+                    cappuccino.choosing_of_ingredients()
+                    message = cappuccino.choosing_of_ingredients()
+                    print(message)
+                    if message == 'I have enough resources, making you a coffee!':
+                        cappuccino.buy_coffee()
+        elif action == 'fill':
+            fill_ingredients = CoffeeMachine(water=0, milk=0, beans=0, cups=0, money=0)
+            print('Write how many ml of water you want to add:', sep='\n')
+            fill_ingredients.water = int(input())
+            print('Write how many ml of milk you want to add:', sep='\n')
+            fill_ingredients.milk = int(input())
+            print('Write how many grams of coffee beans you want to add:', sep='\n')
+            fill_ingredients.beans = int(input())
+            print('Write how many disposable cups you want to add:', sep='\n')
+            fill_ingredients.cups = int(input())
+            fill_ingredients.fill()
+
+        elif action == 'take':
+            take_money = CoffeeMachine(water=0, milk=0, beans=0, cups=0, money=CoffeeMachine.money)
+            take_money.take()
+
+        elif action == 'exit':
+            break
+        else:
+            remaining_machine = CoffeeMachine(water=0, milk=0, beans=0, cups=0, money=0)
+            remaining_machine.remaining()
